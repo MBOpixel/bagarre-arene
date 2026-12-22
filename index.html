@@ -3,7 +3,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Bagarre d'arène</title>
 <meta name="claude:search" content="Prototype de jeu d'arène en vraie 3D (Three.js), vue inclinée, inspiré des MOBA fantasy, à jouer à l'horizontale sur téléphone. On choisit entre un ninja au sabre, une sniper et un mage qui se transforme en loup-garou, puis on affronte des bots rivaux et des sbires dans une grande carte avec ruines de pierre, arbres, herbe qui ondule, mares qui ralentissent et maisons où l'on peut entrer pour se cacher. Le premier à 10 éliminations gagne.">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#05101a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bagarre">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+@font-face{font-family:Cinzel;font-weight:700;font-display:swap;src:url(fonts/cinzel-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Cinzel;font-weight:900;font-display:swap;src:url(fonts/cinzel-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:'Lilita One';font-weight:400;font-display:swap;src:url(fonts/lilita-one-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2')}
+</style>
 <style>
 :root{color-scheme:dark;--gold:#c8aa6e;--gold2:#f0e6d2;--teal:#0ac8b9;--night:#010a13}
 *{box-sizing:border-box;min-width:0}
@@ -49,6 +63,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <p class="small">Gauche : bouger. Droite : viser puis relâcher pour attaquer (un tap vise tout seul). Glisse depuis le bouton de l'ulti pour la viser. L'eau ralentit, et encore 2 s après en être sorti. Clavier : ZQSD, clic, espace. Prototype : personnages et carte originaux.</p>
 </div></div>
 </div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
 <script type="module" src="game.js"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body></html>
